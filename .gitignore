@@ -1,0 +1,26 @@
+# Colcon build artifacts
+build/
+install/
+log/
+COLCON_IGNORE
+
+# ROS 2 runtime
+.gazebo_compat/
+__pycache__/
+*.pyc
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Maps generated at runtime
+/maps/*.pkl
+!/maps/.gitkeep
+
+# Python eggs
+*.egg-info/
