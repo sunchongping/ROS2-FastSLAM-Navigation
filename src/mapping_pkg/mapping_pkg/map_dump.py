@@ -1,4 +1,5 @@
 from pathlib import Path
+from datetime import datetime
 
 import rclpy
 from rclpy.node import Node
@@ -23,6 +24,10 @@ class MapDump(Node):
         period_param = self.declare_parameter('save_period_sec', default_period).value
 
         self.output_path = Path(output_path_param).expanduser().resolve()
+        if self.output_path.suffix != '.pkl':
+            # Choose once per session, so periodic saves update the same map.
+            stamp = datetime.now().astimezone().strftime('%Y-%m-%d_%H-%M-%S_%f')
+            self.output_path /= f'map_{stamp}.pkl'
         self.output_path.parent.mkdir(parents=True, exist_ok=True)
         self.save_period = float(period_param)
 

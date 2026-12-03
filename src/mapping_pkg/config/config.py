@@ -35,7 +35,9 @@ CONFIG = {
     },
     "map_saving": {
         "interval_sec": 5.0,
-        "path": "~/ros2_fastslam_maps/latest_map.pkl",
+        # Keep generated maps in this workspace, independent of the launch cwd.
+        # A directory produces one timestamped .pkl file per map_dump session.
+        "path": "/home/why/sunchongping/fastslam_ws/maps/ros2_fastslam_maps/",
     },
     "path": {
         "max_points": 2000,

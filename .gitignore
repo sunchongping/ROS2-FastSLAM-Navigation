@@ -20,6 +20,7 @@ Thumbs.db
 
 # Maps generated at runtime
 /maps/*.pkl
+/maps/**/*.pkl
 !/maps/.gitkeep
 
 # Python eggs

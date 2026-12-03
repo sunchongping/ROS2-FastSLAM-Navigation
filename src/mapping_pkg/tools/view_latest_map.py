@@ -234,6 +234,11 @@ def resolve_map_path(config_path: Optional[str]) -> Path:
     map_cfg = cfg.get("map_saving", {})
     raw_path = map_cfg.get("path", "maps/latest_map.pkl")
     candidate = Path(resolve_relative_path(raw_path, resolved_cfg))
+    if candidate.is_dir():
+        maps = list(candidate.glob('*.pkl'))
+        if not maps:
+            raise FileNotFoundError(f'No saved .pkl maps in {candidate}')
+        return max(maps, key=lambda path: path.stat().st_mtime_ns)
 
     # If resolved path does not exist, try the installed share dir (e.g., install/mapping_pkg/share/mapping_pkg/maps)
     if not candidate.exists() and WORKSPACE_SHARE.exists():
