@@ -35,15 +35,15 @@ class NavigationNode(Node):
 
     def __init__(self):
         super().__init__("navigation_node")
-        self.log = Log(self.get_logger(), "nav")
-        self.control_state = ControlState.IDLE
-        self.initial_map: OccupancyGrid = None
-        self.current_pose: Pose2D = None
-        self.goal: Pose2D = None
-        self.last_odom: Odometry = None
-        self.last_scan: LaserScan = None
-        self.dynamic_obstacles: Optional[np.ndarray] = None
-        self.last_decay_time = None
+        self.log = Log(self.get_logger(), "nav")            # 日志包装器，"nav" 是日志前缀标签
+        self.control_state = ControlState.IDLE              # 导航状态机当前状态：IDLE / MOVING / PLANNING / OBSTACLE
+        self.initial_map: OccupancyGrid = None              # 从 /static_map 话题收到的静态地图（FastSLAM 建的，不随时间变）
+        self.current_pose: Pose2D = None                    # AMCL 定位模块估计的机器人当前位姿 (x, y, θ)
+        self.goal: Pose2D = None                            # RViz 点击 /goal_pose 发来的导航目标点
+        self.last_odom: Odometry = None                     # 最近一帧里程计消息（定位模块吃的运动增量输入）
+        self.last_scan: LaserScan = None                    # 最近一帧激光扫描消息（定位模块 + 障碍物检测用）
+        self.dynamic_obstacles: Optional[np.ndarray] = None # 动态障碍物热力图（长度=地图格子数，值 0-100），叠加到静态地图上
+        self.last_decay_time = None                         # 动态障碍物热力图上次指数衰减的时间戳
 
         default_cfg = default_config_path("navigation_pkg", "navigation_config.py")
         cfg_path_param = self.declare_parameter("config_path", str(default_cfg)).value
@@ -82,44 +82,46 @@ class NavigationNode(Node):
             max_angular=self.config["control"]["max_angular"],
         )
 
+        # ---- 发布者 ----
         self.cmd_pub = self.create_publisher(
             Twist, self.config["topics"]["cmd_vel"], 10
-        )
+        )                                        # → /cmd_vel 速度指令
         self.path_pub = self.create_publisher(
             NavPath, self.config["topics"]["path"], 10
-        )
+        )                                        # → /planned_path 规划路径
         self.particles_pub = self.create_publisher(
             PointCloud2, self.config["topics"]["particles"], 10
-        )
+        )                                        # → /particle_cloud 粒子云
         self.pose_estimate_pub = self.create_publisher(
             PoseStamped, self.config["topics"]["pose_estimate"], 10
-        )
+        )                                        # → /particle_pose 融合位姿
 
+        # ---- 订阅者 ----
         map_qos = QoSProfile(depth=1)
-        map_qos.durability = QoSDurabilityPolicy.TRANSIENT_LOCAL
+        map_qos.durability = QoSDurabilityPolicy.TRANSIENT_LOCAL  # DDS Latch，地图只发一次
 
         self.map_sub = self.create_subscription(
             OccupancyGrid, self.config["topics"]["map"], self.map_callback, map_qos
-        )
+        )                                        # ← /static_map 静态地图
 
         self.create_subscription(
             PoseWithCovarianceStamped,
             self.config["topics"]["initial_pose"],
             self.initial_pose_callback,
             10,
-        )
+        )                                        # ← /initialpose RViz 初始位姿
 
         self.create_subscription(
             PoseStamped, self.config["topics"]["goal_pose"], self.goal_callback, 10
-        )
+        )                                        # ← /goal_pose 导航目标
 
         self.create_subscription(
             Odometry, self.config["topics"]["odom"], self.odom_callback, 10
-        )
+        )                                        # ← /calc_odom 里程计
 
         self.create_subscription(
             LaserScan, self.config["topics"]["scan"], self.scan_callback, 10
-        )
+        )                                        # ← /scan 激光
 
         update_rate_hz = float(self.config["timing"]["update_rate_hz"])
         timer_period = 1.0 / update_rate_hz if update_rate_hz > 0.0 else 0.1

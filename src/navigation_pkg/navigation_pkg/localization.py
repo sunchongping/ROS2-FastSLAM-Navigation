@@ -15,9 +15,16 @@ from .utils import create_pointcloud2, pose_from_geometry
 
 
 class LocalizationModule:
-    """Run particle-filter localization
-    Inputs: Particle count, motion noise, likelihood sigma scale, map and sensor data
-    Outputs: Pose estimates, particles, and visualization messages."""
+    """MCL 粒子滤波器定位——使用方式：
+
+    1. __init__(num_particles, motion_noise, likelihood_sigma_scale, angle_offset)
+    2. set_map(建图节点发布的 OccupancyGrid)     # 喂地图，只喂一次
+    3. set_initial_pose(PoseWithCovarianceStamped)  # RViz 点 "2D Pose Estimate"
+    4. 循环喂数据：
+       handle_odometry(/calc_odom 的 Odometry)   # 每帧 Odometry → Predict 步
+       handle_scan(/scan 的 LaserScan)            # 每帧 LaserScan → Update + Resample 步
+       pose = get_pose()                          # 拿融合后的 (x, y, θ)
+    """
 
     def __init__(
         self,
@@ -26,10 +33,10 @@ class LocalizationModule:
         likelihood_sigma_scale: float,
         angle_offset: float,
     ):
-        self.num_particles = int(num_particles)
-        self.motion_noise = motion_noise
-        self.likelihood_sigma_scale = float(likelihood_sigma_scale)
-        self.angle_offset = angle_offset
+        self.num_particles = int(num_particles)           # 粒子数量
+        self.motion_noise = motion_noise                  # Thrun 噪声参数 [a1,a2,a3,a4]
+        self.likelihood_sigma_scale = float(likelihood_sigma_scale)  # Likelihood Field σ 缩放
+        self.angle_offset = angle_offset                  # 激光安装偏角(rad)
         
         self.robot = RobotFunctions(self.num_particles, self.motion_noise, angle_offset)
         self.last_odom = (0.0, 0.0, 0.0)
@@ -42,6 +49,7 @@ class LocalizationModule:
         self.estimated_pose = Pose2D(0.0, 0.0, 0.0)
 
     def set_pose_estimate(self, pose: Pose2D):
+        """把所有粒子摆到指定 pose（定位初始化 / 手动救回）"""
         if not hasattr(self.robot, "particles"):
             return
 
@@ -54,14 +62,17 @@ class LocalizationModule:
 
         self.estimated_pose = Pose2D(pose.x, pose.y, wrap_angle(pose.theta))
         self.last_odom = (pose.x, pose.y, pose.theta)
-
         self.read_odom = False
 
     def set_initial_pose(self, msg: PoseWithCovarianceStamped):
+        """RViz "2D Pose Estimate" 按钮触发——/initialpose topic 进来后调这个"""
         pose = pose_from_geometry(msg.pose.pose)
         self.set_pose_estimate(pose)
 
     def set_map(self, msg: OccupancyGrid):
+        """输入：建图节点发布的 OccupancyGrid（/map 话题）
+        作用：转成 Likelihood Field 缓存，之后粒子滤波器激光匹配用它查似然
+        只喂一次，多了直接跳过"""
         if self.map_received:
             return
 
@@ -77,6 +88,8 @@ class LocalizationModule:
             self.map_received = False
 
     def handle_odometry(self, data: Odometry):
+        """输入：/calc_odom 的 Odometry
+        作用：算运动增量 → 调 RobotFunctions.move_particles()（robot_functions.py）→ 所有粒子加噪漂移（Predict 步）"""
         x = data.pose.pose.position.x
         y = data.pose.pose.position.y
 
@@ -91,7 +104,6 @@ class LocalizationModule:
         if self.read_odom:
             delta = compute_motion_delta(self.last_odom, (x, y, theta))
             deltas = {"t": delta.t, "r1": delta.r1, "r2": delta.r2}
-
             self.robot.move_particles(deltas)
             self._update_estimate_from_particles()
 
@@ -100,6 +112,8 @@ class LocalizationModule:
             self.read_odom = True
 
     def handle_scan(self, data: LaserScan):
+        """输入：/scan 话题的 LaserScan
+        作用：调 RobotFunctions.update_particles()（robot_functions.py）→ Likelihood Field 算权重 + 系统重采样"""
         if not self.map_received or self.map_data is None or self.grid is None:
             return
 
@@ -110,9 +124,11 @@ class LocalizationModule:
         self._update_estimate_from_particles()
 
     def get_pose(self) -> Pose2D:
+        """输出：当前所有粒子加权融合后的 (x, y, θ) 位姿，navigation_node 每帧读"""
         return self.estimated_pose
 
     def _update_estimate_from_particles(self):
+        """内部辅助：从 500 个粒子加权融合成单个 estimated_pose"""
         if not hasattr(self.robot, "particles") or len(self.robot.particles) == 0:
             return
         selected_state = self.robot.get_selected_state()
@@ -123,10 +139,7 @@ class LocalizationModule:
         )
 
     def consume_visualization(self, frame_id: str, stamp=None):
-        """Build visualization messages for particles and estimate
-        Inputs: Frame id and optional timestamp
-          Outputs: Tuple of PointCloud2 and PoseStamped or (None, None) if unavailable.
-        """
+        """输出：(PointCloud2 粒子云, PoseStamped 融合位姿)，供 RViz 实时看"""
         if not hasattr(self.robot, "particles") or len(self.robot.particles) == 0:
             return None, None
 
@@ -151,15 +164,13 @@ class LocalizationModule:
         return pointcloud_msg, pose_stamped
 
     def get_likelihood_field_msg(self) -> Optional[OccupancyGrid]:
-        """Return a copy of the likelihood (sigma) map for visualization."""
+        """输出：Likelihood Field 深拷贝（供 RViz 可视化用）"""
         if self.map_data is None:
             return None
         return deepcopy(self.map_data)
 
     def _likelihood_from_occupancy(self, msg: OccupancyGrid) -> OccupancyGrid:
-        """Convert occupancy grid to likelihood field
-        Inputs: OccupancyGrid message
-        Outputs: OccupancyGrid with likelihood values based on obstacle distance."""
+        """内部：把 OccupancyGrid 转成 Likelihood Field，给 handle_scan 查似然用"""
         prob_msg = OccupancyGrid()
         prob_msg.header = msg.header
         prob_msg.info = msg.info
@@ -176,6 +187,7 @@ class LocalizationModule:
         sigma_meters = self.likelihood_sigma_scale * resolution
         dist_array_meters = distances_array.astype(np.float32) * resolution
         likelihood_field = np.exp(-(dist_array_meters**2) / (2.0 * sigma_meters**2))
+        unknown_mask = unknown_mask.reshape(likelihood_field.shape)
         likelihood_field[unknown_mask] = 0.5
 
         likelihood_field = np.clip(np.rint(likelihood_field * 100.0), 0, 100).astype(
