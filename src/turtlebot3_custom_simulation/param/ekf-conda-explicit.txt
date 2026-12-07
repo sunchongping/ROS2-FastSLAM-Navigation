@@ -1,0 +1,5 @@
+# Additive dependencies for fastslam_ros (Python 3.11, ROS Humble).
+@EXPLICIT
+https://conda.anaconda.org/robostack-humble/linux-64/ros-humble-geographic-msgs-1.0.6-np126py311hbc2a38a_13.conda#e2a47bfceadf50b5c9b03ce4c77054a3
+https://conda.anaconda.org/robostack-humble/linux-64/ros-humble-robot-localization-3.5.3-np126py311hbc2a38a_13.conda#408646a02833a26000bcdc67f12138bc
+https://conda.anaconda.org/conda-forge/linux-64/geographiclib-cpp-2.5.2-hb700be7_0.conda#eb2f3edf40dae98bca1b43e9e8fd1bc9

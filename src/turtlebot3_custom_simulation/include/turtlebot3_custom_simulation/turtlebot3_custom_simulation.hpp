@@ -14,68 +14,26 @@
 //
 // Authors: Yoonseok Pyo, Ryan Shim
 
-#ifndef TURTLEBOT3_CUSTOM_NODE__TURTLEBOT3_CUSTOM_NODE_HPP_
-#define TURTLEBOT3_CUSTOM_NODE__TURTLEBOT3_CUSTOM_NODE_HPP_
-
-#include <tf2/LinearMath/Quaternion.h>
-#include <chrono>
+#pragma once
 
 #include <rclcpp/rclcpp.hpp>
-#include "geometry_msgs/msg/transform_stamped.hpp"
-#include "geometry_msgs/msg/twist.hpp"
-#include "nav_msgs/msg/odometry.hpp"
-#include "sensor_msgs/msg/joint_state.hpp"
-#include "tf2_msgs/msg/tf_message.hpp"
-#include "turtlebot3_msgs/msg/sensor_state.hpp"
+#include <nav_msgs/msg/odometry.hpp>
+#include <sensor_msgs/msg/joint_state.hpp>
+#include <string>
 
-#define LEFT 0
-#define RIGHT 1
-
-class Turtlebot3Fake : public rclcpp::Node
+// Wheel measurements only. No command-velocity integration and no TF publisher.
+class WheelOdometry : public rclcpp::Node
 {
 public:
-  Turtlebot3Fake();
-  ~Turtlebot3Fake();
+  WheelOdometry();
 
 private:
-  // ROS time
-  rclcpp::Time last_cmd_vel_time_;
-  rclcpp::Time prev_update_time_;
-
-  // ROS timer
-  rclcpp::TimerBase::SharedPtr update_timer_;
-
-  // ROS topic publishers
+  void joint_callback(const sensor_msgs::msg::JointState::SharedPtr msg);
   rclcpp::Publisher<nav_msgs::msg::Odometry>::SharedPtr odom_pub_;
-  rclcpp::Publisher<sensor_msgs::msg::JointState>::SharedPtr joint_states_pub_;
-  rclcpp::Publisher<tf2_msgs::msg::TFMessage>::SharedPtr tf_pub_;
-
-  // ROS topic subscribers
-  rclcpp::Subscription<geometry_msgs::msg::Twist>::SharedPtr cmd_vel_sub_;
-
-
-  nav_msgs::msg::Odometry odom_;
-  sensor_msgs::msg::JointState joint_states_;
-
-  double wheel_speed_cmd_[2];
-  double goal_linear_velocity_;
-  double goal_angular_velocity_;
-  double cmd_vel_timeout_;
-  double last_position_[2];
-  double last_velocity_[2];
-  float odom_pose_[3];
-  float odom_vel_[3];
-
-  double wheel_seperation_;
-  double wheel_radius_;
-
-  // Function prototypes
-  void init_parameters();
-  void init_variables();
-  void command_velocity_callback(const geometry_msgs::msg::Twist::SharedPtr cmd_vel_msg);
-  void update_callback();
-  bool update_odometry(const rclcpp::Duration & diff_time);
-  void update_joint_state();
-  void update_tf(geometry_msgs::msg::TransformStamped & odom_tf);
+  rclcpp::Subscription<sensor_msgs::msg::JointState>::SharedPtr joints_sub_;
+  std::string left_joint_, right_joint_, odom_frame_, base_frame_;
+  double radius_, separation_, max_interval_, linear_variance_, lateral_variance_, angular_variance_;
+  double last_left_{0.0}, last_right_{0.0}, x_{0.0}, y_{0.0}, yaw_{0.0};
+  int64_t last_stamp_{0};
+  bool initialized_{false};
 };
-#endif  // TURTLEBOT3_FAKE_NODE__TURTLEBOT3_FAKE_NODE_HPP_

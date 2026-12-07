@@ -78,25 +78,14 @@ def generate_launch_description():
         Node(
             package='tf2_ros',
             executable='static_transform_publisher',
-            name='static_tf_pub_map_to_odom',
+            name='static_tf_pub_map_to_calc_odom',
             arguments=[x_pose, y_pose, '0', '0', '0', '0', 'map', 'calc_odom'],
             output='screen'
         ),
-        Node(
-            package='turtlebot3_custom_simulation',
-            executable='turtlebot3_custom_simulation',
-            name='turtlebot3_custom_simulation',
-            output='screen',
-            parameters=[{
-                'use_sim_time': True,
-                'odom_frame': 'calc_odom',
-                'base_frame': 'calc_base_footprint',
-                "joint_states_frame": "base_footprint",
-                'wheels.separation': 0.160,
-                'wheels.radius': 0.033,
-                'initial_pose.x': 0.0,
-                'initial_pose.y': 0.0,
-                'initial_pose.yaw': 0.0,
-            }]
+        IncludeLaunchDescription(
+            PythonLaunchDescriptionSource(os.path.join(
+                get_package_share_directory('turtlebot3_custom_simulation'),
+                'launch', 'wheel_imu_odometry.launch.py')),
+            launch_arguments={'use_sim_time': use_sim_time}.items(),
         ),
     ])
