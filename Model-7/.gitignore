@@ -1,0 +1,4 @@
+# CAD exporter diagnostic output
+/export.log
+# Regenerated preview contains machine-local absolute mesh paths
+/gazebo_import/model7_preview.urdf

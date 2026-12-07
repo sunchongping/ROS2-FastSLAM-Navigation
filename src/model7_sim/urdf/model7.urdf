@@ -1,0 +1,324 @@
+<robot name="model7">
+  <link name="body">
+    <inertial>
+      <origin xyz="0.0201111928462284 1.76777575627711E-05 0.029005934902876" rpy="0 0 0" />
+      <mass value="0.416449281459683" />
+      <inertia ixx="0.000318146211337783" ixy="-7.2845174548744E-07" ixz="7.20977033172233E-08" iyy="0.000550953875442164" iyz="-1.86638000049144E-08" izz="0.000825528016492015" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://model7_sim/meshes/body.STL" />
+      </geometry>
+      <material name="body_material">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.0335" rpy="0 0 0" />
+      <geometry>
+        <box size=".194 .124 .067" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_arm">
+    <inertial>
+      <origin xyz="0.00147140007881281 0.0575316653001538 0.0394441405277342" rpy="0 0 0" />
+      <mass value="0.326386631706257" />
+      <inertia ixx="0.000269750373851336" ixy="-1.8544211822453E-05" ixz="1.64961412644348E-08" iyy="0.00136059891415365" iyz="-2.78690807740107E-07" izz="0.00160128767604912" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://model7_sim/meshes/left_arm.STL" />
+      </geometry>
+      <material name="left_arm_material">
+        <color rgba="0.298039215686275 0.298039215686275 0.298039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0.062 0.04" rpy="0 0 0" />
+      <geometry>
+        <box size=".40 .12 .035" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_arm_joint" type="revolute">
+    <origin xyz="0 0.062 0" rpy="0 0 0" />
+    <parent link="body" />
+    <child link="left_arm" />
+    <axis xyz="-1 0 0" />
+    <limit lower="0" upper="1.5707963267948966" effort="3" velocity=".35" />
+    <dynamics damping=".1" friction=".01" />
+  </joint>
+  <link name="left_front_wheel">
+    <inertial>
+      <origin xyz="-1.46477035364301E-05 -0.00199890530669228 0.00136234776760347" rpy="0 0 0" />
+      <mass value="0.138635444063047" />
+      <inertia ixx="4.06282903847202E-05" ixy="4.23909138777672E-10" ixz="-5.22643125085393E-09" iyy="4.06221994079647E-05" iyz="-8.8140953281289E-09" izz="7.10538171478046E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://model7_sim/meshes/left_front_wheel.STL" />
+      </geometry>
+      <material name="left_front_wheel_material">
+        <color rgba="0.898039215686275 0.917647058823529 0.929411764705882 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.065" length="0.03" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_front_joint" type="continuous">
+    <origin xyz="0.132 0.125 0.02516" rpy="0 0 0" />
+    <parent link="left_arm" />
+    <child link="left_front_wheel" />
+    <axis xyz="0 0 1" />
+    <limit effort="1" velocity="20" />
+    <dynamics damping=".001" friction="0" />
+  </joint>
+  <link name="left_rear_wheel">
+    <inertial>
+      <origin xyz="0.000355031633438641 -0.00198428497093617 0.000939124638235988" rpy="0 0 0" />
+      <mass value="0.142453784153876" />
+      <inertia ixx="0.000173871420773" ixy="5.0909450115684E-08" ixz="9.34035951197586E-09" iyy="0.000170803166353474" iyz="2.14509981703271E-08" izz="0.000331582559648233" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://model7_sim/meshes/left_rear_wheel.STL" />
+      </geometry>
+      <material name="left_rear_wheel_material">
+        <color rgba="0.898039215686275 0.917647058823529 0.929411764705882 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.065" length="0.03" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_rear_joint" type="continuous">
+    <origin xyz="-0.132 0.125 0.02516" rpy="0 0 0" />
+    <parent link="left_arm" />
+    <child link="left_rear_wheel" />
+    <axis xyz="0 0 1" />
+    <limit effort="1" velocity="20" />
+    <dynamics damping=".001" friction="0" />
+  </joint>
+  <link name="right_arm">
+    <inertial>
+      <origin xyz="0.00147138604143476 -0.0575316666962973 0.0394441410761417" rpy="0 0 0" />
+      <mass value="0.32638663644944" />
+      <inertia ixx="0.000269879507028619" ixy="1.84777133547404E-05" ixz="1.64954827878426E-08" iyy="0.00136046978388792" iyz="2.78690790686235E-07" izz="0.00160128767606655" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://model7_sim/meshes/right_arm.STL" />
+      </geometry>
+      <material name="right_arm_material">
+        <color rgba="0.298039215686275 0.298039215686275 0.298039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.062 0.04" rpy="0 0 0" />
+      <geometry>
+        <box size=".40 .12 .035" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_arm_joint" type="revolute">
+    <origin xyz="0 -0.062 0" rpy="0 0 0" />
+    <parent link="body" />
+    <child link="right_arm" />
+    <axis xyz="1 0 0" />
+    <limit lower="0" upper="1.5707963267948966" effort="3" velocity=".35" />
+    <dynamics damping=".1" friction=".01" />
+  </joint>
+  <link name="right_front_wheel">
+    <inertial>
+      <origin xyz="-1.25387051514159E-05 3.59667797725227E-06 0.00122234769531364" rpy="0 0 0" />
+      <mass value="0.138635446406659" />
+      <inertia ixx="4.06253919641719E-05" ixy="-2.99551751765231E-09" ixz="-1.00647519430486E-08" iyy="4.0625099131221E-05" iyz="-1.93893744122511E-09" izz="7.10538179337554E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://model7_sim/meshes/right_front_wheel.STL" />
+      </geometry>
+      <material name="right_front_wheel_material">
+        <color rgba="0.898039215686275 0.917647058823529 0.929411764705882 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.065" length="0.03" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_front_joint" type="continuous">
+    <origin xyz="0.132 -0.123 0.0253" rpy="0 0 0" />
+    <parent link="right_arm" />
+    <child link="right_front_wheel" />
+    <axis xyz="0 0 -1" />
+    <limit effort="1" velocity="20" />
+    <dynamics damping=".001" friction="0" />
+  </joint>
+  <link name="right_rear_wheel">
+    <inertial>
+      <origin xyz="0.000355063990241572 0.00198428796888142 0.000939132976873355" rpy="0 0 0" />
+      <mass value="0.142453445279867" />
+      <inertia ixx="0.000173871049687945" ixy="-5.0934758194125E-08" ixz="9.34850824147824E-09" iyy="0.000170802549359047" iyz="-2.14230741322877E-08" izz="0.000331581725799684" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://model7_sim/meshes/right_rear_wheel.STL" />
+      </geometry>
+      <material name="right_rear_wheel_material">
+        <color rgba="0.898039215686275 0.917647058823529 0.929411764705882 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.065" length="0.03" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_rear_joint" type="continuous">
+    <origin xyz="-0.132 -0.125 0.02516" rpy="0 0 0" />
+    <parent link="right_arm" />
+    <child link="right_rear_wheel" />
+    <axis xyz="0 0 -1" />
+    <limit effort="1" velocity="20" />
+    <dynamics damping=".001" friction="0" />
+  </joint>
+  <gazebo reference="body">
+    <material>Gazebo/White</material>
+    <mu1>0.4</mu1>
+    <mu2>0.4</mu2>
+    <kp>100000</kp>
+    <kd>10</kd>
+    <minDepth>0.001</minDepth>
+    <maxVel>0.1</maxVel>
+  </gazebo>
+  <gazebo reference="left_arm">
+    <material>Gazebo/DarkGrey</material>
+    <mu1>0.4</mu1>
+    <mu2>0.4</mu2>
+    <kp>100000</kp>
+    <kd>10</kd>
+    <minDepth>0.001</minDepth>
+    <maxVel>0.1</maxVel>
+  </gazebo>
+  <gazebo reference="left_front_wheel">
+    <material>Gazebo/White</material>
+    <mu1>0.8</mu1>
+    <mu2>0.8</mu2>
+    <kp>100000</kp>
+    <kd>10</kd>
+    <minDepth>0.001</minDepth>
+    <maxVel>0.1</maxVel>
+    <slip1>0.02</slip1>
+    <slip2>0.02</slip2>
+  </gazebo>
+  <gazebo reference="left_rear_wheel">
+    <material>Gazebo/White</material>
+    <mu1>0.8</mu1>
+    <mu2>0.8</mu2>
+    <kp>100000</kp>
+    <kd>10</kd>
+    <minDepth>0.001</minDepth>
+    <maxVel>0.1</maxVel>
+    <slip1>0.02</slip1>
+    <slip2>0.02</slip2>
+  </gazebo>
+  <gazebo reference="right_arm">
+    <material>Gazebo/DarkGrey</material>
+    <mu1>0.4</mu1>
+    <mu2>0.4</mu2>
+    <kp>100000</kp>
+    <kd>10</kd>
+    <minDepth>0.001</minDepth>
+    <maxVel>0.1</maxVel>
+  </gazebo>
+  <gazebo reference="right_front_wheel">
+    <material>Gazebo/White</material>
+    <mu1>0.8</mu1>
+    <mu2>0.8</mu2>
+    <kp>100000</kp>
+    <kd>10</kd>
+    <minDepth>0.001</minDepth>
+    <maxVel>0.1</maxVel>
+    <slip1>0.02</slip1>
+    <slip2>0.02</slip2>
+  </gazebo>
+  <gazebo reference="right_rear_wheel">
+    <material>Gazebo/White</material>
+    <mu1>0.8</mu1>
+    <mu2>0.8</mu2>
+    <kp>100000</kp>
+    <kd>10</kd>
+    <minDepth>0.001</minDepth>
+    <maxVel>0.1</maxVel>
+    <slip1>0.02</slip1>
+    <slip2>0.02</slip2>
+  </gazebo>
+  <link name="base_link" />
+  <joint name="base_to_body" type="fixed">
+    <parent link="base_link" />
+    <child link="body" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <gazebo>
+    <plugin name="model7_fold_controller" filename="libmodel7_fold_controller.so">
+      <ros>
+        <namespace>/model7</namespace>
+      </ros>
+    </plugin>
+    <plugin name="model7_drive" filename="libgazebo_ros_diff_drive.so">
+      <ros>
+        <namespace>/model7</namespace>
+        <remapping>cmd_vel:=drive_cmd</remapping>
+      </ros>
+      <num_wheel_pairs>2</num_wheel_pairs>
+      <update_rate>50</update_rate>
+      <max_wheel_torque>1</max_wheel_torque>
+      <max_wheel_acceleration>1</max_wheel_acceleration>
+      <publish_odom>true</publish_odom>
+      <publish_odom_tf>true</publish_odom_tf>
+      <publish_wheel_tf>false</publish_wheel_tf>
+      <odometry_source>1</odometry_source>
+      <odometry_frame>model7/odom</odometry_frame>
+      <robot_base_frame>model7/base_link</robot_base_frame>
+      <left_joint>left_front_joint</left_joint>
+      <right_joint>right_front_joint</right_joint>
+      <wheel_separation>0.17446</wheel_separation>
+      <wheel_diameter>0.13</wheel_diameter>
+      <left_joint>left_rear_joint</left_joint>
+      <right_joint>right_rear_joint</right_joint>
+      <wheel_separation>0.17432</wheel_separation>
+      <wheel_diameter>0.13</wheel_diameter>
+    </plugin>
+    <plugin name="model7_joint_states" filename="libgazebo_ros_joint_state_publisher.so">
+      <ros>
+        <namespace>/model7</namespace>
+      </ros>
+      <update_rate>50</update_rate>
+      <joint_name>left_arm_joint</joint_name>
+      <joint_name>left_front_joint</joint_name>
+      <joint_name>left_rear_joint</joint_name>
+      <joint_name>right_arm_joint</joint_name>
+      <joint_name>right_front_joint</joint_name>
+      <joint_name>right_rear_joint</joint_name>
+    </plugin>
+  </gazebo>
+</robot>

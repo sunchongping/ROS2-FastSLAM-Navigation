@@ -1,0 +1,33 @@
+{
+  "configuration": "original_mount_fold90",
+  "settled_position": [
+    -1.2947600168504436e-06,
+    -9.494713463668019e-06,
+    -0.0010396954724084667
+  ],
+  "unfolded_drive_drift": 7.581255009210139e-06,
+  "wheel_mode_angles": [
+    1.570684569338141,
+    1.5705855054848445
+  ],
+  "wheel_mode_position": [
+    -0.01264963503845791,
+    -0.07299273748042456,
+    0.18895519763498014
+  ],
+  "forward_distance": 0.3500297610513698,
+  "turn_angle": 0.9213936417501611,
+  "watchdog_drift": 8.468046981929121e-05,
+  "fold_angles": [
+    0.523472352641293,
+    1.0470326901452323
+  ],
+  "partial_fold_drive_drift": 0.0001000486640334736,
+  "unfold_angles": [
+    1.343223506999891e-05,
+    5.6088446500623945e-06
+  ],
+  "returned_unfolded_drift": 3.5567694366746216e-06,
+  "post_refold_distance": 0.19980035092900333,
+  "result": "PASS"
+}

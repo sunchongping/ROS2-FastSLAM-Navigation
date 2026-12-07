@@ -1,0 +1,387 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="Model-7">
+  <link
+    name="body">
+    <inertial>
+      <origin
+        xyz="0.0201111928462284 1.76777575627711E-05 0.029005934902876"
+        rpy="0 0 0" />
+      <mass
+        value="0.416449281459683" />
+      <inertia
+        ixx="0.000318146211337783"
+        ixy="-7.2845174548744E-07"
+        ixz="7.20977033172233E-08"
+        iyy="0.000550953875442164"
+        iyz="-1.86638000049144E-08"
+        izz="0.000825528016492015" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Model-7/meshes/body.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Model-7/meshes/body.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="left_arm">
+    <inertial>
+      <origin
+        xyz="0.00147140007881281 0.0575316653001538 0.0394441405277342"
+        rpy="0 0 0" />
+      <mass
+        value="0.326386631706257" />
+      <inertia
+        ixx="0.000269750373851336"
+        ixy="-1.8544211822453E-05"
+        ixz="1.64961412644348E-08"
+        iyy="0.00136059891415365"
+        iyz="-2.78690807740107E-07"
+        izz="0.00160128767604912" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Model-7/meshes/left_arm.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.298039215686275 0.298039215686275 0.298039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Model-7/meshes/left_arm.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="left_arm_joint"
+    type="revolute">
+    <origin
+      xyz="0 0.062 0"
+      rpy="0 0 0" />
+    <parent
+      link="body" />
+    <child
+      link="left_arm" />
+    <axis
+      xyz="-1 0 0" />
+    <limit
+      lower="-3.14"
+      upper="3.14"
+      effort="100"
+      velocity="0" />
+  </joint>
+  <link
+    name="left_front_wheel">
+    <inertial>
+      <origin
+        xyz="-1.46477035364301E-05 -0.00199890530669228 0.00136234776760347"
+        rpy="0 0 0" />
+      <mass
+        value="0.138635444063047" />
+      <inertia
+        ixx="4.06282903847202E-05"
+        ixy="4.23909138777672E-10"
+        ixz="-5.22643125085393E-09"
+        iyy="4.06221994079647E-05"
+        iyz="-8.8140953281289E-09"
+        izz="7.10538171478046E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Model-7/meshes/left_front_wheel.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.898039215686275 0.917647058823529 0.929411764705882 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Model-7/meshes/left_front_wheel.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="left_front_joint"
+    type="continuous">
+    <origin
+      xyz="0.132 0.125 0.02516"
+      rpy="0 0 0" />
+    <parent
+      link="left_arm" />
+    <child
+      link="left_front_wheel" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      effort="100"
+      velocity="0" />
+  </joint>
+  <link
+    name="left_rear_wheel">
+    <inertial>
+      <origin
+        xyz="0.000355031633438641 -0.00198428497093617 0.000939124638235988"
+        rpy="0 0 0" />
+      <mass
+        value="0.142453784153876" />
+      <inertia
+        ixx="0.000173871420773"
+        ixy="5.0909450115684E-08"
+        ixz="9.34035951197586E-09"
+        iyy="0.000170803166353474"
+        iyz="2.14509981703271E-08"
+        izz="0.000331582559648233" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Model-7/meshes/left_rear_wheel.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.898039215686275 0.917647058823529 0.929411764705882 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Model-7/meshes/left_rear_wheel.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="left_rear_joint"
+    type="continuous">
+    <origin
+      xyz="-0.132 0.125 0.02516"
+      rpy="0 0 0" />
+    <parent
+      link="left_arm" />
+    <child
+      link="left_rear_wheel" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      effort="100"
+      velocity="0" />
+  </joint>
+  <link
+    name="right_arm">
+    <inertial>
+      <origin
+        xyz="0.00147138604143476 -0.0575316666962973 0.0394441410761417"
+        rpy="0 0 0" />
+      <mass
+        value="0.32638663644944" />
+      <inertia
+        ixx="0.000269879507028619"
+        ixy="1.84777133547404E-05"
+        ixz="1.64954827878426E-08"
+        iyy="0.00136046978388792"
+        iyz="2.78690790686235E-07"
+        izz="0.00160128767606655" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Model-7/meshes/right_arm.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.298039215686275 0.298039215686275 0.298039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Model-7/meshes/right_arm.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="right_arm_joint"
+    type="revolute">
+    <origin
+      xyz="0 -0.062 0"
+      rpy="0 0 0" />
+    <parent
+      link="body" />
+    <child
+      link="right_arm" />
+    <axis
+      xyz="-1 0 0" />
+    <limit
+      lower="-3.14"
+      upper="3.14"
+      effort="100"
+      velocity="0" />
+  </joint>
+  <link
+    name="right_front_wheel">
+    <inertial>
+      <origin
+        xyz="-1.25387051514159E-05 3.59667797725227E-06 0.00122234769531364"
+        rpy="0 0 0" />
+      <mass
+        value="0.138635446406659" />
+      <inertia
+        ixx="4.06253919641719E-05"
+        ixy="-2.99551751765231E-09"
+        ixz="-1.00647519430486E-08"
+        iyy="4.0625099131221E-05"
+        iyz="-1.93893744122511E-09"
+        izz="7.10538179337554E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Model-7/meshes/right_front_wheel.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.898039215686275 0.917647058823529 0.929411764705882 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Model-7/meshes/right_front_wheel.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="right_front_joint"
+    type="continuous">
+    <origin
+      xyz="0.132 -0.123 0.0253"
+      rpy="0 0 0" />
+    <parent
+      link="right_arm" />
+    <child
+      link="right_front_wheel" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      effort="100"
+      velocity="0" />
+  </joint>
+  <link
+    name="right_rear_wheel">
+    <inertial>
+      <origin
+        xyz="0.000355063990241572 0.00198428796888142 0.000939132976873355"
+        rpy="0 0 0" />
+      <mass
+        value="0.142453445279867" />
+      <inertia
+        ixx="0.000173871049687945"
+        ixy="-5.0934758194125E-08"
+        ixz="9.34850824147824E-09"
+        iyy="0.000170802549359047"
+        iyz="-2.14230741322877E-08"
+        izz="0.000331581725799684" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Model-7/meshes/right_rear_wheel.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.898039215686275 0.917647058823529 0.929411764705882 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Model-7/meshes/right_rear_wheel.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="right_rear_joint"
+    type="continuous">
+    <origin
+      xyz="-0.132 -0.125 0.02516"
+      rpy="0 0 0" />
+    <parent
+      link="right_arm" />
+    <child
+      link="right_rear_wheel" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      effort="100"
+      velocity="0" />
+  </joint>
+</robot>
